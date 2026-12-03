@@ -486,6 +486,11 @@
     .map-total small { display: block; margin-top: 2px; font-weight: 400; font-size: 13px; color: var(--muted); }
     .map { height: 62vh; min-height: 320px; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); z-index: 0; }
     .mp { margin-top: 6px; }
+    .plist { border-radius: 10px; background: var(--panel-2); border: 1px solid var(--line); overflow-x: auto; }
+    .plist table { width: 100%; border-collapse: collapse; font: 13px/1.35 var(--body); }
+    .plist th { position: sticky; top: 0; padding: 9px 8px; text-align: left; font: 600 12px var(--display); letter-spacing: .04em; text-transform: uppercase; color: #fff; background: var(--rust); }
+    .plist td { padding: 8px; vertical-align: top; border-top: 1px solid var(--line); word-break: break-word; }
+    .plist tbody tr:nth-child(even) { background: rgba(0,0,0,.03); }
       #splash {
       position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center;
       background: var(--rust); transition: opacity .35s ease, visibility .35s ease;
@@ -524,8 +529,8 @@
     <div id="view"></div>
     <p class="copy">
       © 2026 elcounter<br>
-      NecroCounter version 1.18.0 Necromunda N23 &amp; N26<br>
-      MAJ 23-11-2026<br>
+      NecroCounter version 1.18.1 Necromunda N23 &amp; N26<br>
+      MAJ 03-12-2026<br>
       <span class="legal">Application non officielle, non affiliée à Games Workshop.<br>
       Necromunda est une marque de Games Workshop Ltd.</span><br><br>
       « Big up aux fromagers 🧀 sans qui cette application n'aurait pas été possible »

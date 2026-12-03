@@ -168,7 +168,8 @@
   }
   const mapHtml = () => `<div class="mapw"><p class="hint">Les joueurs qui ont choisi d'apparaître sur la carte, regroupés par ville. Pour y figurer : <a href="#compte">Mon compte</a>, puis Mon profil joueur.</p>
     <p class="map-total" id="map-info" aria-live="polite">Chargement des joueurs…</p>
-    <div id="map" class="map"></div></div>`;
+    <div id="map" class="map"></div>
+    <div id="map-list"></div></div>`;
   async function renderMap(){
     $("view").innerHTML = mapHtml();
     // 1. Les joueurs et le total, même si le fond de carte ne charge pas
@@ -181,6 +182,14 @@
     const clubs = new Set(R.map(r => r.club).filter(Boolean)), nv = Object.keys(by).length;
     $("map-info").innerHTML = failed ? "Joueurs indisponibles : vérifie ta connexion à Internet."
       : `<b>${R.length}</b> joueur${R.length > 1 ? "s" : ""} sur la carte<small>${nv} ville${nv > 1 ? "s" : ""} · ${clubs.size} club${clubs.size > 1 ? "s" : ""}</small>`;
+    // Liste des joueurs sous la carte (triée par département 01 à 95, puis 971, 972…, puis ville et pseudo)
+    if (!failed && R.length) {
+      const dep = r => { const m = String(r.city || "").match(/\((\d{2,3}|2[AB])\)\s*$/i); if (!m) return 9999; const c = m[1].toUpperCase(); return c === "2A" ? 20.1 : c === "2B" ? 20.2 : +c; };
+      const S = [...R].sort((a, b) => dep(a) - dep(b) || String(a.city || "").localeCompare(String(b.city || ""), "fr") || String(a.pseudo || "").localeCompare(String(b.pseudo || ""), "fr"));
+      $("map-list").innerHTML = `<div class="plist"><table><thead><tr><th>Pseudo</th><th>Ville</th><th>Club</th></tr></thead><tbody>`
+        + S.map(r => `<tr><td><b>${esc(r.pseudo || "")}</b></td><td>${esc(r.city || "")}</td><td>${esc(r.club || "") || "–"}</td></tr>`).join("")
+        + `</tbody></table></div>`;
+    }
     // 2. Le fond de carte
     try { await loadLeaflet(); } catch(e) { if ($("map")) $("map").innerHTML = `<p class="hint">Carte indisponible : vérifie ta connexion à Internet.</p>`; return; }
     if (!$("map")) return;
