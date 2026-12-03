@@ -1,6 +1,6 @@
 // ---------- NecroCounter : compte (Supabase), synchronisation, profil joueur et carte communautaire ----------
 // Même projet Supabase que WarCounter et SpearCounter : un seul compte pour les trois apps, profils et carte partagés.
-// Données synchronisées : toutes les clés localStorage « nc_* » (gangs, partie en cours, historique), table necro_data.
+// Données synchronisées : toutes les clés localStorage « nc_* » (gangs, partie en cours, historique, collection), table necro_data.
 (function(){
   const SB = "https://agqdwjkxeodxdrujphrv.supabase.co", SBK = "sb_publishable_B0a1M8wjrilqmHfGnAErMQ_iueIp0g8";
   const PFX = "nc_", SK = {sess:"necrocounter-session", meta:"necrocounter-sync"};
@@ -212,7 +212,7 @@
     const msg = accMsg ? `<p class="acc-msg${accErr ? " err" : ""}">${esc(accMsg)}</p>` : "";
     if (sess) return `<div class="sup-hero"><h2>Mon compte</h2><p>Connecté avec <b>${esc(sess.email || "")}</b></p></div>${msg}
       <div class="panel"><div class="body acc">
-        <p>Tes gangs, ta partie en cours et ton historique sont synchronisés automatiquement sur tous les appareils où tu es connecté.</p>
+        <p>Tes gangs, ta partie en cours, ton historique et ta collection sont synchronisés automatiquement sur tous les appareils où tu es connecté.</p>
         <p class="hint">Ce compte vaut pour les trois apps : NecroCounter, WarCounter et SpearCounter.</p>
         <p class="hint">${m.dirty ? "Modifications en attente d'envoi." : m.at ? "Dernière synchronisation : " + new Date(m.at).toLocaleString("fr-FR") : ""}</p>
         <button type="button" class="btn primary" id="acc-sync"${accBusy ? " disabled" : ""}>Synchroniser maintenant</button>
@@ -250,7 +250,7 @@
   const privacyHtml = () => `<div class="sup-hero"><h2>Confidentialité</h2><p>Ce que NecroCounter fait de tes données.</p></div>
     <div class="panel"><div class="body"><dl class="blk">
       <dt><b>Sans compte</b></dt><dd>Tes gangs et tes parties restent uniquement sur ton appareil. Rien n'est envoyé.</dd>
-      <dt><b>Avec un compte (facultatif)</b></dt><dd>Sont enregistrés : ton adresse e-mail, ton mot de passe (chiffré, jamais lisible), tes gangs, ta partie en cours et ton historique. Ils servent uniquement à te connecter et à synchroniser tes données entre tes appareils. Le compte est commun à NecroCounter, WarCounter et SpearCounter.</dd>
+      <dt><b>Avec un compte (facultatif)</b></dt><dd>Sont enregistrés : ton adresse e-mail, ton mot de passe (chiffré, jamais lisible), tes gangs, ta partie en cours, ton historique et ta collection. Ils servent uniquement à te connecter et à synchroniser tes données entre tes appareils. Le compte est commun à NecroCounter, WarCounter et SpearCounter.</dd>
       <dt><b>Profil joueur (facultatif)</b></dt><dd>Pseudo, ville (centre de la commune, jamais d'adresse), club et factions ou gangs joués. Ils ne sont visibles des autres joueurs que si tu coches « Apparaître sur la carte communautaire », et tu peux décocher à tout moment.</dd>
       <dt><b>Pourquoi c'est autorisé</b></dt><dd>Le compte et la synchronisation reposent sur l'exécution du service que tu demandes en t'inscrivant. L'affichage sur la carte communautaire repose sur ton consentement (la case à cocher), que tu peux retirer à tout moment.</dd>
       <dt><b>Hébergement des données</b></dt><dd>Supabase (Supabase Inc.), sous-traitant lié par un accord de traitement des données conforme au RGPD. Les données sont stockées sur des serveurs situés dans l'Union européenne.</dd>

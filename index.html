@@ -69,7 +69,7 @@
     .back:active { background: rgba(255,255,255,.12); }
     .back[hidden] { display: none; }
     .hm {
-      flex: none; width: 40px; height: 40px; border-radius: 10px;
+      flex: none; width: 36px; height: 40px; border-radius: 10px;
       display: grid; place-items: center; color: var(--cream); text-decoration: none;
     }
     .hm:active { background: rgba(255,255,255,.12); }
@@ -486,6 +486,28 @@
     .map-total small { display: block; margin-top: 2px; font-weight: 400; font-size: 13px; color: var(--muted); }
     .map { height: 62vh; min-height: 320px; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); z-index: 0; }
     .mp { margin-top: 6px; }
+    .cbar { display: flex; height: 12px; border-radius: 6px; background: var(--bg-2); overflow: hidden; margin: 6px 0 4px; }
+    .cbar.sm { height: 6px; margin: 10px 0 0; }
+    .cbar .cp { background: #3f7d4a; } .cbar .ce { background: #d4ae3f; } .cbar .ca { background: #b33a2b; }
+    .cleg { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+    .cleg b { color: var(--text); }
+    .cleg i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin: 0 4px 0 2px; }
+    .cleg .dp { background: #3f7d4a; } .cleg .de { background: #d4ae3f; } .cleg .da { background: #b33a2b; }
+    .clab { display: block; font: 600 12px var(--display); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+    .csel { width: 100%; padding: 10px; border: 1px solid var(--line); border-radius: 8px; font: 15px var(--body); background: var(--panel-2); color: var(--text); margin-top: 6px; }
+    .csh .sec { display: flex; align-items: center; gap: 10px; }
+    .csh .sec span { flex: 1; min-width: 0; }
+    .cdel { flex: none; background: none; border: 1px solid var(--line); color: inherit; border-radius: 6px; padding: 6px 10px; font: 600 12px var(--body); text-transform: none; letter-spacing: 0; cursor: pointer; }
+    .cdel.arm { background: #b33a2b; border-color: #b33a2b; color: #fff; }
+    .cunit { padding: 12px 0; border-top: 1px solid var(--line); }
+    .cunit:first-of-type { border-top: 0; padding-top: 0; }
+    .cunit > b { display: block; margin: 0 0 8px; }
+    .cst { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .cst > div { display: grid; grid-template-columns: 34px 1fr 34px; align-items: center; border: 1px solid var(--line); border-radius: 8px; background: var(--panel-2); overflow: hidden; border-top-width: 4px; }
+    .cst > .s0 { border-top-color: #b33a2b; } .cst > .s1 { border-top-color: #d4ae3f; } .cst > .s2 { border-top-color: #3f7d4a; }
+    .cst small { grid-column: 1 / -1; text-align: center; font: 600 11px var(--display); text-transform: uppercase; letter-spacing: .04em; color: var(--muted); padding-top: 4px; }
+    .cst button { height: 38px; border: 0; background: none; color: var(--text); font: 700 20px var(--body); cursor: pointer; }
+    .cst output { text-align: center; font: 700 18px var(--display); }
     .plist { border-radius: 10px; background: var(--panel-2); border: 1px solid var(--line); overflow-x: auto; }
     .plist table { width: 100%; border-collapse: collapse; font: 13px/1.35 var(--body); }
     .plist th { position: sticky; top: 0; padding: 9px 8px; text-align: left; font: 600 12px var(--display); letter-spacing: .04em; text-transform: uppercase; color: #fff; background: var(--rust); }
@@ -513,6 +535,9 @@
         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
       </button>
       <h1 id="title">NecroCounter</h1>
+      <a class="hm" id="coll-btn" href="#collection" aria-label="Collection">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 3l3 3-9 9-3-3z"/><path d="M9 12l-4 1-2 7 7-2 1-4"/></svg>
+      </a>
       <a class="hm" id="map-btn" href="#carte" aria-label="Carte des joueurs">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
       </a>
@@ -529,7 +554,7 @@
     <div id="view"></div>
     <p class="copy">
       © 2026 elcounter<br>
-      NecroCounter version 1.18.1 Necromunda N23 &amp; N26<br>
+      NecroCounter version 1.19.0 Necromunda N23 &amp; N26<br>
       MAJ 03-12-2026<br>
       <span class="legal">Application non officielle, non affiliée à Games Workshop.<br>
       Necromunda est une marque de Games Workshop Ltd.</span><br><br>
@@ -565,7 +590,8 @@
     const FEATURES = [
       ["regles", "Règles", "Règles de Necromunda N23 (N26 à venir).", '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/><path d="M9 7h6"/>'],
       ["gangs", "Gangs", "Crée ton gang, consulte les Maisons et les Brutes.", '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 0v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>'],
-      ["partie", "Partie", "Suis une partie en cours dans l'underhive.", '<rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.2" fill="currentColor"/><circle cx="15" cy="15" r="1.2" fill="currentColor"/>']
+      ["partie", "Partie", "Suis une partie en cours dans l'underhive.", '<rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.2" fill="currentColor"/><circle cx="15" cy="15" r="1.2" fill="currentColor"/>'],
+      ["collection", "Collection", "Suis la peinture de tes gangs, Maison par Maison.", '<path d="M18 3l3 3-9 9-3-3z"/><path d="M9 12l-4 1-2 7 7-2 1-4"/>']
     ];
 
     const STANDALONE = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
@@ -2355,6 +2381,64 @@
       });
     }
 
+    /* ——— Collection : peinture des figurines, Maison par Maison (clé nc_* synchronisée avec le compte) ——— */
+    const COLL_STORE = "nc_collection_v1";
+    let collArm = "";
+    const collGet = () => { try { return JSON.parse(localStorage.getItem(COLL_STORE) || "{}") || {}; } catch (e) { return {}; } };
+    const collSet = c => { try { localStorage.setItem(COLL_STORE, JSON.stringify(c)); } catch (e) {} };
+    const C_LAB = ["Non peintes", "En cours", "Peintes"];
+    function collStats(c) {
+      const n = [0, 0, 0]; Object.values(c || {}).forEach(v => (v || []).forEach((x, k) => { n[k] += +x || 0; }));
+      return { a: n[0], e: n[1], p: n[2], t: n[0] + n[1] + n[2] };
+    }
+    function collBar(st, sm) {
+      const pc = x => st.t ? Math.round(x * 100 / st.t) : 0, pl = (n, a, b) => `${n} ${n > 1 ? b : a}`;
+      return `<div class="cbar${sm ? " sm" : ""}" role="img" aria-label="${pc(st.p)} % peintes"><span class="cp" style="width:${pc(st.p)}%"></span><span class="ce" style="width:${pc(st.e)}%"></span><span class="ca" style="width:${st.t ? 100 - pc(st.p) - pc(st.e) : 0}%"></span></div>`
+        + (sm ? "" : `<p class="cleg"><b>${pc(st.p)} %</b> peintes · <i class="dp"></i>${pl(st.p, "peinte", "peintes")} · <i class="de"></i>${st.e} en cours · <i class="da"></i>${pl(st.a, "non peinte", "non peintes")}</p>`);
+    }
+    function collectionHtml([index, houses]) {
+      const C = collGet(), H = {}; houses.forEach(h => { H[h.id] = h; });
+      const own = Object.keys(C).filter(id => H[id]).sort((a, b) => houseTitle(H[a]).localeCompare(houseTitle(H[b]), "fr"));
+      const all = collStats(Object.assign({}, ...own.map(id => Object.fromEntries(Object.entries(C[id]).map(([k, v]) => [id + ":" + k, v])))));
+      let h = `<div class="page"><h2>Collection</h2>`;
+      if (own.length) h += `<div class="panel"><h3 class="sec">Ma collection</h3><div class="body"><span class="clab">${own.length} Maison${own.length > 1 ? "s" : ""} · ${all.t} figurine${all.t > 1 ? "s" : ""}</span>${collBar(all)}</div></div>`;
+      const free = index.maisons.filter(m => ACTIVE_HOUSES.includes(m.id) && !C[m.id]);
+      h += `<div class="panel"><h3 class="sec">Mes gangs</h3><div class="body"><label class="clab" for="coll-add">Ajouter une Maison que tu possèdes</label>
+        <select class="csel" id="coll-add"><option value="">Choisir…</option>${free.map(m => `<option value="${esc(m.id)}">${esc(houseTitle(m))}</option>`).join("")}</select>
+        ${own.length ? "" : `<p class="hint">Sélectionne tes Maisons : leurs types de combattants s'affichent, indique combien de figurines tu as à chaque stade de peinture.</p>`}</div></div>`;
+      h += own.map(id => { const hs = H[id], c = C[id]; return `<div class="panel csh"><h3 class="sec"><span>${esc(houseTitle(hs))}</span><button type="button" class="cdel${collArm === id ? " arm" : ""}" data-cdel="${esc(id)}">${collArm === id ? "Confirmer" : "Retirer"}</button></h3><div class="body">
+        ${hs.combattants.map(f => { const v = c[f.id] || [0, 0, 0]; return `<div class="cunit"><b>${esc(f.role)}</b><div class="cst">${C_LAB.map((lab, k) => `<div class="s${k}"><small>${lab}</small><button type="button" data-ch="${esc(id)}" data-cf="${esc(f.id)}" data-ck="${k}" data-cd="-1" aria-label="${lab} : moins">−</button><output>${+v[k] || 0}</output><button type="button" data-ch="${esc(id)}" data-cf="${esc(f.id)}" data-ck="${k}" data-cd="1" aria-label="${lab} : plus">+</button></div>`).join("")}</div></div>`; }).join("")}
+        ${collBar(collStats(c), true)}</div></div>`; }).join("");
+      h += `<p class="hint">Ta collection est enregistrée sur cet appareil, et synchronisée si tu es connecté à ton compte.</p></div>`;
+      return h;
+    }
+    function renderCollection() {
+      const C = collGet();
+      showAsync($("view"), load("index.json").then(index => Promise.all([index, Promise.all(Object.keys(C).filter(id => ACTIVE_HOUSES.includes(id)).map(id => load("maisons/" + id + ".json")))])), collectionHtml);
+    }
+    $("view").addEventListener("change", e => {
+      if (e.target.id !== "coll-add" || !e.target.value) return;
+      const C = collGet(); C[e.target.value] = {}; collSet(C); collArm = ""; renderCollection();
+    });
+    $("view").addEventListener("click", e => {
+      if (location.hash !== "#collection") return;
+      const d = e.target.closest("[data-cdel]"), b = e.target.closest("[data-ck]");
+      if (d) {
+        if (collArm !== d.dataset.cdel) collArm = d.dataset.cdel;
+        else { const C = collGet(); delete C[collArm]; collSet(C); collArm = ""; }
+        renderCollection(); return;
+      }
+      if (b) {
+        const C = collGet(), c = C[b.dataset.ch]; if (!c) return;
+        const v = (c[b.dataset.cf] || [0, 0, 0]).slice(), k = +b.dataset.ck;
+        v[k] = Math.max(0, (+v[k] || 0) + +b.dataset.cd); c[b.dataset.cf] = v; collSet(C); collArm = "";
+        b.parentNode.querySelector("output").textContent = v[k];
+        const panel = b.closest(".csh"), bar = panel && panel.querySelector(".cbar.sm"); if (bar) bar.outerHTML = collBar(collStats(c), true);
+        const top = document.querySelector(".page > .panel .cbar:not(.sm)");
+        if (top) { const st = collStats(Object.assign({}, ...Object.keys(C).filter(id => ACTIVE_HOUSES.includes(id)).map(id => Object.fromEntries(Object.entries(C[id]).map(([x, y]) => [id + ":" + x, y]))))); const lab = top.parentNode.querySelector(".clab"); const leg = top.nextElementSibling; top.outerHTML = collBar(st).replace(/<p class="cleg">[\s\S]*$/, ""); if (leg) leg.outerHTML = collBar(st).replace(/^[\s\S]*?(<p class="cleg">)/, "$1"); if (lab) lab.textContent = lab.textContent.replace(/\d+ figurines?$/, st.t + " figurine" + (st.t > 1 ? "s" : "")); }
+      }
+    });
+
     function route() {
       gbState = null;
       const h = location.hash.slice(1) || "accueil";
@@ -2372,7 +2456,7 @@
       Object.values(tabs).forEach(id => { const el = $(id); if (el) el.removeAttribute("aria-current"); });
       if (tabs[section]) $(tabs[section]).setAttribute("aria-current", "page");
 
-      back.hidden = !(h === "installer" || h === "compte" || h === "carte" || h === "confidentialite" || (section === "gangs" && house));
+      back.hidden = !(h === "installer" || h === "collection" || h === "compte" || h === "carte" || h === "confidentialite" || (section === "gangs" && house));
       const homeBtn = $("home-btn");
       if (homeBtn) homeBtn.hidden = (h === "accueil" || h === "");
       if (section === "gangs" && edition === "n23" && house === "creer") {
@@ -2418,6 +2502,9 @@
         title.textContent = "Règles";
         sessionStorage.setItem("nc_aide_from", "regles");
         showAsync(view, Promise.all([load("armes.json"), load("comptoir.json"), load("refs.json"), load("campagne.json"), load("scenarios.json")]), armouryHtml);
+      } else if (h === "collection") {
+        title.textContent = "Collection";
+        renderCollection();
       } else if (h === "compte" || h === "carte" || h === "confidentialite") {
         title.textContent = { compte: "Mon compte", carte: "Carte des joueurs", confidentialite: "Confidentialité" }[h];
         if (window.NC_COMPTE) window.NC_COMPTE.open(h);
