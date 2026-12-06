@@ -58,8 +58,9 @@
       padding: 12px 16px calc(12px + env(safe-area-inset-top, 0px));
     }
     .bar h1 {
-      flex: 1; margin: 0; min-width: 0;
-      font: 700 22px/1.1 var(--display); letter-spacing: .08em;
+      flex: 1; margin: 0 8px 0 0; min-width: 0;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      font: 700 clamp(18px, 5.2vw, 22px)/1.1 var(--display); letter-spacing: .06em;
       text-transform: uppercase; color: var(--cream);
     }
     .back {
@@ -554,8 +555,8 @@
     <div id="view"></div>
     <p class="copy">
       © 2026 elcounter<br>
-      NecroCounter version 1.19.0 Necromunda N23 &amp; N26<br>
-      MAJ 03-12-2026<br>
+      NecroCounter version 1.19.1 Necromunda N23 &amp; N26<br>
+      MAJ 06-12-2026<br>
       <span class="legal">Application non officielle, non affiliée à Games Workshop.<br>
       Necromunda est une marque de Games Workshop Ltd.</span><br><br>
       « Big up aux fromagers 🧀 sans qui cette application n'aurait pas été possible »
