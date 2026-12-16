@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#7a3b22">
+  <script>try{if(localStorage.getItem("nc-theme")!=="light")document.documentElement.dataset.theme="dark"}catch(e){}</script>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>NecroCounter</title>
@@ -526,6 +527,31 @@
     .sp-bar { width: calc(var(--u)*120); height: calc(var(--u)*15); background: var(--band); }
     @keyframes nc-spin { to { transform: rotate(360deg); } }
     @media (prefers-reduced-motion: reduce) { #splash svg { animation: none; } }
+    /* Mode sombre (par défaut) */
+    .theme-btn { cursor: pointer; display: inline-flex; align-items: center; gap: 6px; margin: 0 0 8px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); color: var(--amber); font: 500 13px var(--body); }
+    .theme-btn svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #161311; --bg-2: #1d1916; --panel: #25201c; --panel-2: #2c2622;
+      --line: #4a4038; --text: #ece6db; --muted: #a89c90;
+      --amber: #e0a27e; --amber-dim: #8a5a45; --danger: #ff8a78;
+      --band: #4a3a30; --band-2: #352b25;
+    }
+    html[data-theme="dark"] body { background-image: radial-gradient(ellipse at 20% 10%, rgba(255,255,255,.04), transparent 60%); }
+    html[data-theme="dark"] .stat.d2 { border-color: #6a5446; }
+    html[data-theme="dark"] .stat.d2 small { color: #d8c6b6; }
+    html[data-theme="dark"] .legend2d6 i { box-shadow: inset 0 0 0 1px #6a5446; }
+    html[data-theme="dark"] table.grid th { color: #d8c6b6; }
+    html[data-theme="dark"] table.grid th, html[data-theme="dark"] table.grid td, html[data-theme="dark"] .eq { border-bottom-color: rgba(255,255,255,.08); }
+    html[data-theme="dark"] .prof table.grid tbody tr:nth-child(4n+1), html[data-theme="dark"] .prof table.grid tbody tr:nth-child(4n+2), html[data-theme="dark"] div:not(.prof) > table.grid tbody tr:nth-child(odd) { background: rgba(255,255,255,.04); }
+    html[data-theme="dark"] .gb-warn ul.rules, html[data-theme="dark"] .badge.warn { color: #ff9a8f; }
+    html[data-theme="dark"] .badge.warn { background: #4a231c; }
+    html[data-theme="dark"] .acc-msg { background: #1f3324; color: #9fd3aa; }
+    html[data-theme="dark"] .acc-msg.err { background: #4a231c; color: #ff9a8f; }
+    html[data-theme="dark"] .plist tbody tr:nth-child(even) { background: rgba(255,255,255,.04); }
+    html[data-theme="dark"] input, html[data-theme="dark"] select, html[data-theme="dark"] textarea { background: #1d1916; color: var(--text); border-color: var(--line); }
+    html[data-theme="dark"] .btn-account, html[data-theme="dark"] .acc .btn:not(.primary):not(.danger) { color: var(--amber); border-color: #8e4428; }
+    @media print { html[data-theme="dark"] { color-scheme: light; --bg: #dcd7cd; --panel: #ebe7df; --panel-2: #f2efe9; --line: #b6ab9c; --text: #2e2a26; --muted: #6b6259; --amber: #8e3420; --band: #d3bfad; --band-2: #e3d6c9; } }
   </style>
 </head>
 <body>
@@ -554,9 +580,10 @@
   <main class="in">
     <div id="view"></div>
     <p class="copy">
+      <button type="button" class="theme-btn" id="theme-btn" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><span>Mode clair</span></button><br>
       © 2026 elcounter<br>
-      NecroCounter version 1.19.1 Necromunda N23 &amp; N26<br>
-      MAJ 06-12-2026<br>
+      NecroCounter version 1.20.0 Necromunda N23 &amp; N26<br>
+      MAJ 16-12-2026<br>
       <span class="legal">Application non officielle, non affiliée à Games Workshop.<br>
       Necromunda est une marque de Games Workshop Ltd.</span><br><br>
       « Big up aux fromagers 🧀 sans qui cette application n'aurait pas été possible »
@@ -2570,5 +2597,19 @@
   })();
   </script>
 <script data-goatcounter="https://necrocounter.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+  // Mode sombre par défaut ; choix gardé sur cet appareil
+  (function(){
+    const btn = document.getElementById("theme-btn"), root = document.documentElement;
+    const paint = () => { const d = root.dataset.theme === "dark"; btn.querySelector("span").textContent = d ? "Mode clair" : "Mode sombre"; btn.setAttribute("aria-pressed", d); };
+    btn.addEventListener("click", () => {
+      const d = root.dataset.theme !== "dark";
+      if (d) root.dataset.theme = "dark"; else delete root.dataset.theme;
+      try { localStorage.setItem("nc-theme", d ? "dark" : "light"); } catch (e) {}
+      paint();
+    });
+    paint();
+  })();
+  </script>
 </body>
 </html>
