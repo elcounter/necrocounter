@@ -530,6 +530,11 @@
     /* Mode sombre (par défaut) */
     .theme-btn { cursor: pointer; display: inline-flex; align-items: center; gap: 6px; margin: 0 0 8px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); color: var(--amber); font: 500 13px var(--body); }
     .theme-btn svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
+    /* Pied de page aligné sur WarCounter */
+    .copy { margin: 28px 0 0; padding: 24px 16px calc(24px + env(safe-area-inset-bottom, 0px)); text-align: center; font: 400 12px/1.6 var(--body); color: var(--muted); letter-spacing: 0; border-top: 1px solid var(--line); }
+    .copy .legal { display: inline; margin: 0; font-size: inherit; line-height: inherit; color: inherit; letter-spacing: inherit; }
+    .copy .theme-btn, .theme-btn { margin: 0 0 6px; padding: 5px 12px; border: 1px solid #b6ab9c; background: #f2efe9; color: #8e3420; font: 600 12px var(--body); vertical-align: top; }
+    html[data-theme="dark"] .theme-btn { background: #2e2823; border-color: #5a4a3c; color: #e0a27e; }
     html[data-theme="dark"] {
       color-scheme: dark;
       --bg: #161311; --bg-2: #1d1916; --panel: #25201c; --panel-2: #2c2622;
@@ -584,7 +589,7 @@
       « Big up aux fromagers 🧀 »<br>
       <span class="legal">Application créée par un fan avec 🤎</span><br>
       © 2026 elcounter. Tous droits réservés.<br>
-      NecroCounter version 1.20.5 · MAJ 20-12-2026<br>
+      NecroCounter version 1.20.6 · MAJ 20-12-2026<br>
       <span class="legal">Application non officielle, non affiliée à Games Workshop.</span>
     </p>
   </main>
